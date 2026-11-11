@@ -7,14 +7,22 @@ type Props = {
   activeId: string;
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
+  onNew: () => void;
 };
 
-export function ConversationList({ conversations, activeId, onOpen, onDelete }: Props) {
+export function ConversationList({ conversations, activeId, onOpen, onDelete, onNew }: Props) {
   return (
     <nav
       aria-labelledby="history-heading"
       className="sticky top-20 max-h-[calc(100vh-6.5rem)] self-start overflow-y-auto"
     >
+      <button
+        type="button"
+        onClick={onNew}
+        className="mb-4 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-left text-sm font-medium text-neutral-700 shadow-sm transition hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900"
+      >
+        + {T.newChat}
+      </button>
       <h2
         id="history-heading"
         className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-neutral-500"

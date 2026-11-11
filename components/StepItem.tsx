@@ -8,6 +8,8 @@ export function StepItem({ step }: { step: Step }) {
   const detailId = useId();
   const expandable = !!step.detail;
   const isActive = step.status === "active";
+  // Az aktuális fázis részletei mindig látszanak.
+  const shown = open || (isActive && expandable);
   const frame = isActive
     ? "border-emerald-400 ring-2 ring-emerald-100"
     : open
@@ -34,7 +36,7 @@ export function StepItem({ step }: { step: Step }) {
       className={`rounded-xl border bg-white shadow-sm transition ${frame}`}
       aria-current={isActive ? "step" : undefined}
     >
-      {expandable ? (
+      {expandable && !isActive ? (
         <button
           type="button"
           className={`${rowClass} rounded-xl hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900`}
@@ -53,7 +55,7 @@ export function StepItem({ step }: { step: Step }) {
       {expandable && (
         <pre
           id={detailId}
-          hidden={!open}
+          hidden={!shown}
           className="mx-3 mb-3 overflow-x-auto whitespace-pre-wrap rounded-lg bg-neutral-50 px-3 py-2 font-mono text-xs leading-5 text-neutral-800"
         >
           {step.detail}

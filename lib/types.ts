@@ -1,4 +1,4 @@
-export type StepKind = "process" | "ai" | "sql" | "query" | "answer";
+export type StepKind = "process" | "ai" | "sql" | "query" | "answer" | "typing";
 
 export type Step = {
   kind: StepKind;
@@ -17,6 +17,8 @@ export type Conversation = {
   messages: Message[];
   steps: Step[];
 };
+
+export type AskResponse = { answer: string; steps: Step[] };
 
 export type LlmResult = {
   text: string;

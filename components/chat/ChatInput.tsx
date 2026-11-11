@@ -37,7 +37,7 @@ export function ChatInput({ value, busy, onChange, onSubmit }: Props) {
           type="submit"
           disabled={busy || !value.trim()}
           aria-label={T.send}
-          className="grid size-9 shrink-0 place-items-center rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 disabled:bg-neutral-300 disabled:shadow-none [&_svg]:size-4"
+          className="grid size-9 shrink-0 place-items-center rounded-xl bg-green-500 text-white shadow-sm shadow-green-200 transition hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 disabled:bg-neutral-300 disabled:shadow-none [&_svg]:size-4"
         >
           <SendIcon />
         </button>

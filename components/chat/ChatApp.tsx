@@ -10,7 +10,6 @@ import { MessageList } from "./MessageList";
 import { ChatInput } from "./ChatInput";
 import { StepList } from "./StepList";
 
-// crypto.randomUUID csak biztonságos (https/localhost) környezetben érhető el.
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
@@ -47,7 +46,6 @@ export function ChatApp() {
     setInput("");
     setBusy(true);
 
-    // Ha nincs nyitott beszélgetés, újat kezdünk; különben ahhoz fűzzük az üzenetet.
     let id = activeId;
     if (!active) {
       id = newId();
@@ -99,7 +97,6 @@ export function ChatApp() {
         onDelete={(id) => setConvs((cs) => cs.filter((x) => x.id !== id))}
       />
 
-      {/* A sticky input a szekción belül marad, így a footert nem takarja. */}
       <section
         aria-label={T.chat}
         className="flex min-h-[calc(100vh-5rem)] flex-col"

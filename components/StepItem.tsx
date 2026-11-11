@@ -11,7 +11,7 @@ export function StepItem({ step }: { step: Step }) {
   // Az aktuális fázis részletei mindig látszanak.
   const shown = open || (isActive && expandable);
   const frame = isActive
-    ? "border-emerald-400 ring-2 ring-emerald-100"
+    ? "border-green-400 ring-2 ring-green-100"
     : open
       ? "border-neutral-400"
       : "border-neutral-200";
@@ -22,7 +22,7 @@ export function StepItem({ step }: { step: Step }) {
     <>
       <span
         aria-hidden
-        className={`size-2 shrink-0 rounded-full ${isActive ? "animate-pulse bg-emerald-500" : "bg-neutral-300"}`}
+        className={`size-2 shrink-0 rounded-full ${isActive ? "animate-pulse bg-green-500" : "bg-neutral-300"}`}
       />
       <span className="flex-1">
         {step.label}

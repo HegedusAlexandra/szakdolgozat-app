@@ -15,18 +15,26 @@ export async function POST(req: Request) {
     );
 
     const steps: Step[] = [
-      { kind: "process", label: "Process the question", status: "done", detail: question },
+      {
+        kind: "process",
+        label: "Process the question",
+        status: "done",
+        detail: question
+      },
       {
         kind: "ai",
         label: "Communication with AI",
         status: "done",
         detail:
           `model: ${r.model}\n` +
-          `tokens: ${r.inputTokens} in / ${r.outputTokens} out\n` +
-          `time: ${r.ms} ms\nretries: ${r.retries}` +
-          (r.skipped.length ? `\nskipped: ${r.skipped.join(", ")}` : ""),
+          `tokens: ${r.inputTokens} in / ${r.outputTokens} out / ${r.thoughtTokens} thinking\n` +
+          `time: ${r.ms} ms\n` +
+          `finish: ${r.finishReason}\n` +
+          `retries: ${r.retries}` +
+          (r.skipped.length ? `\nskipped: ${r.skipped.join(", ")}` : "") +
+          (r.thoughts ? `\n\n--- reasoning summary ---\n${r.thoughts}` : "")
       },
-      { kind: "answer", label: "Writing answer", status: "done" },
+      { kind: "answer", label: "Writing answer", status: "done" }
     ];
 
     return NextResponse.json({ answer: r.text, steps });

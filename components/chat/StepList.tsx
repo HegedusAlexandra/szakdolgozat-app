@@ -6,7 +6,7 @@ export function StepList({ steps }: { steps: Step[] }) {
   return (
     <aside
       aria-labelledby="steps-heading"
-      className="sticky top-20 max-h-[calc(100vh-6.5rem)] self-start overflow-y-auto pb-2"
+      className="sticky top-20 max-h-[calc(100vh-6.5rem)] self-start overflow-y-auto pb-4 mb-4"
     >
       <h2
         id="steps-heading"
@@ -14,7 +14,7 @@ export function StepList({ steps }: { steps: Step[] }) {
       >
         {T.steps}
       </h2>
-      <ol aria-live="polite" className="flex flex-col gap-2 p-0.5">
+      <ol aria-live="polite" className="flex flex-col gap-2 p-0.5 ">
         {steps.map((s, i) => (
           <li key={i}>
             <StepItem step={s} />

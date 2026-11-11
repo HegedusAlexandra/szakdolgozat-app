@@ -62,7 +62,7 @@ export function ChatApp() {
   }
 
   return (
-    <main className="flex flex-row justify-between gap-4 min-h-screen px-16 pb-2 pt-2 font-sans text-neutral-900">
+    <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-[15rem_minmax(0,1fr)_18rem] gap-6 px-6 pt-6 font-sans text-neutral-900">
       <ConversationList
         conversations={convs}
         activeId={activeId}
@@ -70,7 +70,11 @@ export function ChatApp() {
         onDelete={(id) => setConvs((cs) => cs.filter((x) => x.id !== id))}
       />
 
-      <section aria-label={T.chat} className="flex min-h-195 flex-col justify-between">
+      {/* A sticky input a szekción belül marad, így a footert nem takarja. */}
+      <section
+        aria-label={T.chat}
+        className="flex min-h-[calc(100vh-5rem)] flex-col"
+      >
         <MessageList messages={active?.messages ?? []} />
         <ChatInput value={input} busy={busy} onChange={setInput} onSubmit={send} />
       </section>

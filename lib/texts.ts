@@ -14,5 +14,7 @@ export const T = {
   chat: "Chat",
   steps: "Processing steps",
   profile: "Profile",
-  requestFailed: "Error: the request failed."
+  requestFailed: "Error: the request failed.",
+  emptyChat: "Ask a question about your data to get started.",
+  footerNote: "Natural-language questions over your business database"
 };

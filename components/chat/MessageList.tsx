@@ -3,16 +3,25 @@ import { T } from "@/lib/texts";
 
 export function MessageList({ messages }: { messages: Message[] }) {
   return (
-    <ol role="log" aria-live="polite" className="flex flex-col gap-7">
-      {messages.map((m, i) => (
-        <li
-          key={i}
-          className={`rounded-lg px-4 py-7 text-lg leading-snug shadow-[0_-3px_8px_rgba(0,0,0,.12),0_2px_6px_rgba(0,0,0,.05)] ${m.role === "user" ? "bg-white" : "bg-[#eef2ee]"}`}
-        >
-          <span className="sr-only">{m.role === "user" ? T.you : T.assistant}: </span>
-          {m.text}
-        </li>
-      ))}
-    </ol>
+    <div className="flex-1">
+      {messages.length === 0 && (
+        <p className="pt-24 text-center text-sm text-neutral-500">{T.emptyChat}</p>
+      )}
+      <ol role="log" aria-live="polite" className="flex flex-col gap-4">
+        {messages.map((m, i) => (
+          <li
+            key={i}
+            className={
+              m.role === "user"
+                ? "max-w-[80%] self-end rounded-2xl rounded-br-md bg-neutral-900 px-4 py-2.5 text-[15px] leading-relaxed text-white"
+                : "max-w-[90%] self-start rounded-2xl rounded-bl-md border border-neutral-200 bg-white px-4 py-3 text-[15px] leading-relaxed text-neutral-800 shadow-sm"
+            }
+          >
+            <span className="sr-only">{m.role === "user" ? T.you : T.assistant}: </span>
+            {m.text}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

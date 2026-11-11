@@ -12,33 +12,36 @@ type Props = {
 export function ChatInput({ value, busy, onChange, onSubmit }: Props) {
   const inputId = useId();
   return (
-    <form
-      className="fixed bottom-[10vh] w-[54vw] flex items-center rounded-lg bg-white px-4 py-2 shadow-[0_-3px_8px_rgba(0,0,0,.14),0_2px_6px_rgba(0,0,0,.05)] focus-within:outline-2 focus-within:outline-neutral-800"
-      aria-busy={busy}
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSubmit();
-      }}
-    >
-      <label htmlFor={inputId} className="sr-only">
-        {T.questionLabel}
-      </label>
-      <input
-        id={inputId}
-        className="flex-1 bg-transparent text-lg outline-none"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={T.placeholder}
-        autoComplete="off"
-      />
-      <button
-        type="submit"
-        disabled={busy}
-        aria-label={T.send}
-        className="text-neutral-700 disabled:opacity-40"
+    // sticky: a képernyő aljára tapad, de a szülő szekció végén megáll (footer előtt).
+    <div className="sticky bottom-0 bg-linear-to-t from-neutral-50 from-70% to-transparent pb-6 pt-6">
+      <form
+        className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white py-2 pl-4 pr-2 shadow-sm transition focus-within:border-neutral-400 focus-within:ring-4 focus-within:ring-neutral-200"
+        aria-busy={busy}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSubmit();
+        }}
       >
-        <SendIcon />
-      </button>
-    </form>
+        <label htmlFor={inputId} className="sr-only">
+          {T.questionLabel}
+        </label>
+        <input
+          id={inputId}
+          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-neutral-400"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={T.placeholder}
+          autoComplete="off"
+        />
+        <button
+          type="submit"
+          disabled={busy || !value.trim()}
+          aria-label={T.send}
+          className="grid size-9 shrink-0 place-items-center rounded-xl bg-neutral-900 text-white transition hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:bg-neutral-300 [&_svg]:size-4"
+        >
+          <SendIcon />
+        </button>
+      </form>
+    </div>
   );
 }

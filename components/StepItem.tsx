@@ -8,35 +8,42 @@ export function StepItem({ step }: { step: Step }) {
   const detailId = useId();
   const expandable = !!step.detail;
   const isActive = step.status === "active";
-  const ring = isActive
-    ? "outline outline-2 outline-[#22e000]"
+  const frame = isActive
+    ? "border-emerald-400 ring-2 ring-emerald-100"
     : open
-      ? "outline outline-2 outline-neutral-800 text-neutral-800"
-      : "shadow-[0_2px_8px_rgba(0,0,0,.18)]";
-  const rowClass = "flex w-full items-center justify-between gap-3 px-4 py-4 text-left text-lg";
+      ? "border-neutral-400"
+      : "border-neutral-200";
+  const rowClass =
+    "flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm text-neutral-700";
 
   const label = (
-    <span>
-      {step.label}
-      {isActive && <span className="sr-only"> ({T.inProgress})</span>}
-    </span>
+    <>
+      <span
+        aria-hidden
+        className={`size-2 shrink-0 rounded-full ${isActive ? "animate-pulse bg-emerald-500" : "bg-neutral-300"}`}
+      />
+      <span className="flex-1">
+        {step.label}
+        {isActive && <span className="sr-only"> ({T.inProgress})</span>}
+      </span>
+    </>
   );
 
   return (
     <div
-      className={`rounded-sm bg-white text-neutral-500 ${ring}`}
+      className={`rounded-xl border bg-white shadow-sm transition ${frame}`}
       aria-current={isActive ? "step" : undefined}
     >
       {expandable ? (
         <button
           type="button"
-          className={rowClass}
+          className={`${rowClass} rounded-xl hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900`}
           aria-expanded={open}
           aria-controls={detailId}
           onClick={() => setOpen(!open)}
         >
           {label}
-          <span className="text-neutral-800">
+          <span className="text-neutral-400 [&_svg]:size-3.5">
             <Chevron open={open} />
           </span>
         </button>
@@ -47,7 +54,7 @@ export function StepItem({ step }: { step: Step }) {
         <pre
           id={detailId}
           hidden={!open}
-          className="whitespace-pre-wrap px-4 pb-4 font-mono text-[13px] leading-6 text-neutral-800"
+          className="mx-3 mb-3 overflow-x-auto whitespace-pre-wrap rounded-lg bg-neutral-50 px-3 py-2 font-mono text-xs leading-5 text-neutral-800"
         >
           {step.detail}
         </pre>

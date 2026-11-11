@@ -17,3 +17,11 @@ export type Conversation = {
   messages: Message[];
   steps: Step[];
 };
+
+export type LlmResult = {
+  text: string;
+  inputTokens: number;
+  outputTokens: number;
+  ms: number;
+  model: string;
+};

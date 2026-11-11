@@ -2,5 +2,5 @@
    // N11-ES KÖVETELMÉNY
    
    import Database from "better-sqlite3";
-   export const db = new Database("data/procurement_tools_co.db",
+   export const db = new Database("data/northwind.db",
      { readonly: true, fileMustExist: true });

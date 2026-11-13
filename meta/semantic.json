@@ -1,0 +1,55 @@
+{
+  "tables": {
+    "Orders": "Vevői rendelések fejléce. Egy sor = egy rendelés.",
+    "Order Details": "Rendelési tételek (egy rendelésben több termék). A tábla neve szóközt tartalmaz, SQL-ben idézőjel kell: \"Order Details\".",
+    "Products": "Termékek. Minden termékhez egy beszállító és egy kategória tartozik.",
+    "Suppliers": "Beszállítók.",
+    "Customers": "Vevők (cégek).",
+    "Categories": "Termékkategóriák.",
+    "Employees": "Munkatársak, akik a rendeléseket felvették.",
+    "Shippers": "Szállítmányozó cégek."
+  },
+  "columns": {
+    "Orders.OrderDate": "A rendelés dátuma. Vegyes formátum: néha csak dátum (2016-07-04), néha dátum és idő (2012-07-10 15:40:46). Évhez és hónaphoz mindig strftime()-ot használj.",
+    "Orders.ShippedDate": "Kiszállítás dátuma. NULL = még nincs kiszállítva.",
+    "Orders.RequiredDate": "A vevő által kért szállítási határidő.",
+    "Order Details.Discount": "Kedvezmény törtként (0.05 = 5%), nem százalékként.",
+    "Order Details.UnitPrice": "A tételben alkalmazott eladási egységár (nem azonos a Products.UnitPrice-szal).",
+    "Products.Discontinued": "Szöveg: '1' = kivezetett termék, '0' = aktív. Szövegként hasonlítsd össze.",
+    "Orders.Freight": "Szállítási költség a rendelésre."
+  },
+  "glossary": {
+    "bevétel, forgalom, árbevétel, revenue, sales": "SUM(\"Order Details\".UnitPrice * \"Order Details\".Quantity * (1 - \"Order Details\".Discount)). Nincs külön bevétel-oszlop.",
+    "késés, késett rendelés, delay, late order": "Orders.ShippedDate > Orders.RequiredDate (csak ahol a ShippedDate nem NULL).",
+    "beszállító, supplier": "Suppliers tábla, kapcsolat: Products.SupplierID.",
+    "kategória, category": "Categories tábla, kapcsolat: Products.CategoryID.",
+    "aktív termék, active product": "Products.Discontinued = '0'.",
+    "vevő, ügyfél, customer": "Customers tábla, kapcsolat: Orders.CustomerID."
+  },
+  "joins": [
+    "Orders.OrderID = \"Order Details\".OrderID",
+    "\"Order Details\".ProductID = Products.ProductID",
+    "Products.SupplierID = Suppliers.SupplierID",
+    "Products.CategoryID = Categories.CategoryID",
+    "Orders.CustomerID = Customers.CustomerID"
+  ],
+  "rules": [
+    "Az adatok 2012-07-10 és 2023-10-28 között vannak. A 2023-as év hiányos (csak októberig tart), ezért ne hasonlíts teljes évet 2023-mal.",
+    "Csak SELECT engedélyezett. Ha nincs összesítés, mindig tegyél a végére LIMIT 100-at.",
+    "A tábla- és oszlopneveket pontosan a sémában szereplő alakban használd."
+  ],
+  "examples": [
+    {
+      "q": "Havi bevétel 2022-ben",
+      "sql": "SELECT strftime('%Y-%m', o.OrderDate) AS ho, ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount))) AS bevetel FROM Orders o JOIN \"Order Details\" od ON od.OrderID=o.OrderID WHERE strftime('%Y', o.OrderDate)='2022' GROUP BY ho ORDER BY ho"
+    },
+    {
+      "q": "Melyik 5 beszállító hozta a legtöbb bevételt?",
+      "sql": "SELECT s.CompanyName, ROUND(SUM(od.UnitPrice*od.Quantity*(1-od.Discount))) AS bevetel FROM Suppliers s JOIN Products p ON p.SupplierID=s.SupplierID JOIN \"Order Details\" od ON od.ProductID=p.ProductID GROUP BY s.SupplierID ORDER BY bevetel DESC LIMIT 5"
+    },
+    {
+      "q": "Hány rendelés késett?",
+      "sql": "SELECT COUNT(*) AS keseto_rendelesek FROM Orders WHERE ShippedDate IS NOT NULL AND ShippedDate > RequiredDate"
+    }
+  ]
+}

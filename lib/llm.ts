@@ -67,7 +67,7 @@ export async function askLlm(system: string, user: string): Promise<LlmResult> {
           retries,
           skipped
         };
-      } catch (e: any) {
+      } catch (e: {name?: string; status?: number }) {
         lastErr = e;
         const s = e?.status;
         if (s === 404) {

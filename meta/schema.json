@@ -1,0 +1,464 @@
+[
+  {
+    "table": "Categories",
+    "columns": [
+      {
+        "name": "CategoryID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "CategoryName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Description",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "table": "Customers",
+    "columns": [
+      {
+        "name": "CustomerID",
+        "type": "TEXT",
+        "pk": true
+      },
+      {
+        "name": "CompanyName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ContactName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ContactTitle",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Address",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "City",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Region",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "PostalCode",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Country",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Phone",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Fax",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "table": "Employees",
+    "columns": [
+      {
+        "name": "EmployeeID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "LastName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "FirstName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Title",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "TitleOfCourtesy",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "BirthDate",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "HireDate",
+        "type": "DATE",
+        "pk": false
+      },
+      {
+        "name": "Address",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "City",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Region",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "PostalCode",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Country",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "HomePhone",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Extension",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Notes",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ReportsTo",
+        "type": "INTEGER",
+        "pk": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "from": "ReportsTo",
+        "toTable": "Employees",
+        "to": "EmployeeID"
+      }
+    ]
+  },
+  {
+    "table": "Order Details",
+    "columns": [
+      {
+        "name": "OrderID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "ProductID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "UnitPrice",
+        "type": "NUMERIC",
+        "pk": false
+      },
+      {
+        "name": "Quantity",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "Discount",
+        "type": "REAL",
+        "pk": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "from": "ProductID",
+        "toTable": "Products",
+        "to": "ProductID"
+      },
+      {
+        "from": "OrderID",
+        "toTable": "Orders",
+        "to": "OrderID"
+      }
+    ]
+  },
+  {
+    "table": "Orders",
+    "columns": [
+      {
+        "name": "OrderID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "CustomerID",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "EmployeeID",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "OrderDate",
+        "type": "DATETIME",
+        "pk": false
+      },
+      {
+        "name": "RequiredDate",
+        "type": "DATETIME",
+        "pk": false
+      },
+      {
+        "name": "ShippedDate",
+        "type": "DATETIME",
+        "pk": false
+      },
+      {
+        "name": "ShipVia",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "Freight",
+        "type": "NUMERIC",
+        "pk": false
+      },
+      {
+        "name": "ShipName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ShipAddress",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ShipCity",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ShipRegion",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ShipPostalCode",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ShipCountry",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "from": "ShipVia",
+        "toTable": "Shippers",
+        "to": "ShipperID"
+      },
+      {
+        "from": "CustomerID",
+        "toTable": "Customers",
+        "to": "CustomerID"
+      },
+      {
+        "from": "EmployeeID",
+        "toTable": "Employees",
+        "to": "EmployeeID"
+      }
+    ]
+  },
+  {
+    "table": "Products",
+    "columns": [
+      {
+        "name": "ProductID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "ProductName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "SupplierID",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "CategoryID",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "QuantityPerUnit",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "UnitPrice",
+        "type": "NUMERIC",
+        "pk": false
+      },
+      {
+        "name": "UnitsInStock",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "UnitsOnOrder",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "ReorderLevel",
+        "type": "INTEGER",
+        "pk": false
+      },
+      {
+        "name": "Discontinued",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": [
+      {
+        "from": "SupplierID",
+        "toTable": "Suppliers",
+        "to": "SupplierID"
+      },
+      {
+        "from": "CategoryID",
+        "toTable": "Categories",
+        "to": "CategoryID"
+      }
+    ]
+  },
+  {
+    "table": "Shippers",
+    "columns": [
+      {
+        "name": "ShipperID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "CompanyName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Phone",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": []
+  },
+  {
+    "table": "Suppliers",
+    "columns": [
+      {
+        "name": "SupplierID",
+        "type": "INTEGER",
+        "pk": true
+      },
+      {
+        "name": "CompanyName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ContactName",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "ContactTitle",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Address",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "City",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Region",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "PostalCode",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Country",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Phone",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "Fax",
+        "type": "TEXT",
+        "pk": false
+      },
+      {
+        "name": "HomePage",
+        "type": "TEXT",
+        "pk": false
+      }
+    ],
+    "foreignKeys": []
+  }
+]

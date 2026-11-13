@@ -11,7 +11,7 @@ export function StepItem({ step }: { step: Step }) {
   // Az aktuális fázis részletei mindig látszanak.
   const shown = open || (isActive && expandable);
   const frame = isActive
-    ? "border-green-400 ring-2 ring-green-100"
+    ? "border-green-400 animate-pulse ring-2 ring-green-100"
     : open
       ? "border-neutral-400"
       : "border-neutral-200";

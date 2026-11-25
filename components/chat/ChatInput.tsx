@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { T } from "@/lib/texts";
+import { MAX_QUESTION_CHARS } from "@/lib/limits";
 import SendIcon from "@/components/icons/SendIcon";
 
 type Props = {
@@ -7,9 +8,11 @@ type Props = {
   busy: boolean;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  useMeta: boolean;
+  onUseMetaChange: (value: boolean) => void;
 };
 
-export function ChatInput({ value, busy, onChange, onSubmit }: Props) {
+export function ChatInput({ value, busy, onChange, onSubmit, useMeta, onUseMetaChange }: Props) {
   const inputId = useId();
   return (
     // sticky: a képernyő aljára tapad, de a szülő szekció végén megáll (footer előtt).
@@ -32,6 +35,7 @@ export function ChatInput({ value, busy, onChange, onSubmit }: Props) {
           onChange={(e) => onChange(e.target.value)}
           placeholder={T.placeholder}
           autoComplete="off"
+          maxLength={MAX_QUESTION_CHARS}
         />
         <button
           type="submit"
@@ -42,6 +46,25 @@ export function ChatInput({ value, busy, onChange, onSubmit }: Props) {
           <SendIcon />
         </button>
       </form>
+      <label
+        className="mt-2 flex w-fit cursor-pointer items-center gap-2 pl-1 text-xs text-neutral-500"
+        title={T.metaToggleHint}
+      >
+        <input
+          type="checkbox"
+          role="switch"
+          aria-checked={useMeta}
+          checked={useMeta}
+          disabled={busy}
+          onChange={(e) => onUseMetaChange(e.target.checked)}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden
+          className="relative h-4 w-7 rounded-full bg-neutral-300 transition peer-checked:bg-green-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green-600 peer-disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:size-3 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-3"
+        />
+        {T.metaToggle}
+      </label>
     </div>
   );
 }

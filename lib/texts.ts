@@ -19,8 +19,14 @@ export const T = {
   history: "Conversation history",
   chat: "Chat",
   steps: "Processing steps",
+  noSteps: "The processing steps of each question will appear here.",
+  question: (n: number) => `Question ${n}`,
+  failedDetail: (reason: string) => `The request failed:
+${reason}`,
   profile: "Profile",
   requestFailed: "Error: the request failed.",
   emptyChat: "Ask a question about your data to get started.",
+  metaToggle: "Use semantic layer",
+  metaToggleHint: "Off: the AI only gets the database schema, without business definitions.",
   footerNote: "Natural-language questions over your business database"
 };
